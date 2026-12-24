@@ -10,7 +10,7 @@
     "test:parser": "node tests/dateParser.test.js"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   },
   "dependencies": {
     "chrono-node": "^2.9.0",
