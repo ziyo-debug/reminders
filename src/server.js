@@ -52,13 +52,19 @@ async function startServer() {
     // 4. Start persistent reminder scheduler (immediately sends any overdue reminders from downtime)
     startScheduler(bot);
 
-    // 5. Launch bot using long polling
-    await bot.launch({
-      dropPendingUpdates: false,
-    });
-
+    // 5. Fetch bot info and launch long polling
+    // Note: in Telegraf v4, bot.launch() resolves only when the bot stops, so log inside the launch callback.
     const botInfo = await bot.telegram.getMe();
     console.log(`🤖 Telegram Reminder Bot is running as @${botInfo.username}`);
+
+    bot
+      .launch({
+        dropPendingUpdates: false,
+      })
+      .catch((err) => {
+        console.error('❌ Telegram polling stopped with error:', err.message);
+        process.exit(1);
+      });
 
     // Graceful shutdown handler
     let shuttingDown = false;
