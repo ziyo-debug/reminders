@@ -1,0 +1,23 @@
+{
+  "name": "telegram-reminder-bot",
+  "version": "1.0.0",
+  "description": "A multi-user Telegram Reminder Bot built with Node.js (ES Modules), Telegraf, MongoDB (Mongoose), and node-cron.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test:parser": "node tests/dateParser.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chrono-node": "^2.9.0",
+    "dotenv": "^16.4.7",
+    "luxon": "^3.5.0",
+    "mongoose": "^9.13.6",
+    "node-cron": "^4.6.0",
+    "telegraf": "^4.16.3"
+  }
+}
